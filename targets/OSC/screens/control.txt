@@ -1,0 +1,28 @@
+SCREEN AUTO AUTO 1.0
+
+VERTICAL
+  VERTICALBOX "Send"
+    MATRIXBYCOLUMNS 2
+      LABEL "Address"
+      NAMED_WIDGET ADDRESS TEXTFIELD 30 "/cosmos/cue"
+      LABEL "Args (JSON)"
+      NAMED_WIDGET ARGS TEXTFIELD 30 "[]"
+    END
+    BUTTON 'Send' "api.cmd('<%= target_name %>', 'SEND', " +
+      "{ADDRESS: screen.getNamedWidget('ADDRESS').text(), ARGS: screen.getNamedWidget('ARGS').text()})"
+  END
+  VERTICALBOX "Sonic Pi (run the listener first)"
+    HORIZONTAL
+      BUTTON 'Note' "api.cmd('<%= target_name %>', 'PLAY', {NOTE: 60, SYNTH: 'piano'})"
+      BUTTON 'Drum' "api.cmd('<%= target_name %>', 'SAMPLE', {NAME: 'bd_haus'})"
+      BUTTON 'Green' "api.cmd('<%= target_name %>', 'ALERT', {LEVEL: 'GREEN'})"
+      BUTTON 'Yellow' "api.cmd('<%= target_name %>', 'ALERT', {LEVEL: 'YELLOW'})"
+      BUTTON 'Red' "api.cmd('<%= target_name %>', 'ALERT', {LEVEL: 'RED'})"
+    END
+    BUTTON 'Run demo script' "runScript('<%= target_name %>/procedures/sonic_pi_demo.py', true)"
+  END
+  VERTICALBOX "Last message"
+    LABELVALUE <%= target_name %> MESSAGE ADDRESS CONVERTED 30
+    LABELVALUE <%= target_name %> MESSAGE ARGS CONVERTED 30
+  END
+END

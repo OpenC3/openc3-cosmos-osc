@@ -1,0 +1,14 @@
+VARIABLE osc_target_name OSC
+  VARIABLE_DESCRIPTION "Name for the OSC target"
+VARIABLE osc_host host.docker.internal
+  VARIABLE_DESCRIPTION "Host running the OSC app"
+VARIABLE osc_port 4560
+  VARIABLE_DESCRIPTION "UDP port the OSC app listens on (Sonic Pi: 4560)"
+VARIABLE osc_listen_port 4570
+  VARIABLE_DESCRIPTION "UDP port COSMOS reads OSC on (publish it from openc3-operator)"
+
+TARGET OSC <%= osc_target_name %>
+
+INTERFACE <%= osc_target_name %>_INT openc3/interfaces/udp_interface.py <%= osc_host %> <%= osc_port %> <%= osc_listen_port %>
+  MAP_TARGET <%= osc_target_name %>
+  PROTOCOL READ_WRITE osc_protocol.py

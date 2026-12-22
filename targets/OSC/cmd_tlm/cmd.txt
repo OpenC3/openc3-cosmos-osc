@@ -1,0 +1,25 @@
+COMMAND OSC SEND BIG_ENDIAN "Send any OSC message"
+  APPEND_PARAMETER ADDRESS 1024 STRING "/cosmos/cue" "OSC address"
+  APPEND_PARAMETER ARGS 0 STRING "[]" "Arguments as a JSON list, e.g. [60, 0.5]"
+
+# These need the Sonic Pi listener in procedures/sonic_pi_demo.py
+COMMAND OSC PLAY BIG_ENDIAN "Play a note"
+  META OSC_ADDRESS /cosmos/play
+  APPEND_PARAMETER NOTE 32 FLOAT 0 127 60 "MIDI note, 60 is middle C"
+  APPEND_PARAMETER AMP 32 FLOAT 0 5 1 "Volume"
+  APPEND_PARAMETER RELEASE 32 FLOAT 0 60 1 "Fade out time"
+    UNITS Seconds s
+  APPEND_PARAMETER SYNTH 0 STRING "beep" "Sonic Pi synth, e.g. beep, piano, prophet, tb303"
+
+COMMAND OSC SAMPLE BIG_ENDIAN "Play a built-in sample"
+  META OSC_ADDRESS /cosmos/sample
+  APPEND_PARAMETER AMP 32 FLOAT 0 5 1 "Volume"
+  APPEND_PARAMETER RATE 32 FLOAT 0.1 10 1 "Playback speed"
+  APPEND_PARAMETER NAME 0 STRING "bd_haus" "Sonic Pi sample, e.g. bd_haus, drum_cymbal_closed, ambi_choir"
+
+COMMAND OSC ALERT BIG_ENDIAN "Play an alert sound"
+  META OSC_ADDRESS /cosmos/alert
+  APPEND_PARAMETER LEVEL 32 INT 0 2 0 "Alert level"
+    STATE GREEN 0
+    STATE YELLOW 1
+    STATE RED 2

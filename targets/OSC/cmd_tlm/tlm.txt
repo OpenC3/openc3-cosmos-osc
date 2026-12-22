@@ -1,0 +1,3 @@
+TELEMETRY OSC MESSAGE BIG_ENDIAN "Any OSC message without its own packet"
+  APPEND_ITEM ADDRESS 1024 STRING "OSC address"
+  APPEND_ITEM ARGS 0 STRING "Arguments as a JSON list"
